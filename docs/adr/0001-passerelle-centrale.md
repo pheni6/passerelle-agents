@@ -4,7 +4,7 @@
 
 # des garde-fous dans chaque agent
 
-* Statut : proposé
+* Statut : accepté
 * Date : 2026-12-02
 
 
