@@ -2,11 +2,11 @@ package fr.passerelle.config;
 
 import fr.passerelle.droits.ControleDroits;
 import fr.passerelle.limites.ControlePlafond;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 import java.math.BigDecimal;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 
@@ -20,8 +20,8 @@ public class ConfigurationPasserelle {
         return  droits;
     }
     @Bean
-    public ControlePlafond getControlePlafond(){
-        ControlePlafond plafond = new ControlePlafond(new BigDecimal(150.00));
+    public ControlePlafond getControlePlafond(  @Value("${passerelle.plafond}") BigDecimal plaf){
+        ControlePlafond plafond = new ControlePlafond(plaf);
         return plafond;
     }
 }
