@@ -1,6 +1,7 @@
 package fr.passerelle.config;
 
 import fr.passerelle.droits.ControleDroits;
+import fr.passerelle.idempotence.RegistreIdempotence;
 import fr.passerelle.limites.ControlePlafond;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -23,5 +24,11 @@ public class ConfigurationPasserelle {
     public ControlePlafond getControlePlafond(  @Value("${passerelle.plafond}") BigDecimal plaf){
         ControlePlafond plafond = new ControlePlafond(plaf);
         return plafond;
+    }
+
+    @Bean
+    public RegistreIdempotence getRegistreIdempotence(){
+        RegistreIdempotence registre = new RegistreIdempotence();
+        return registre;
     }
 }
