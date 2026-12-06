@@ -35,8 +35,7 @@ public class PasserelleController {
 
             return ResponseEntity.status(403).body(new Reponse("REFUSE","PLAFOND"));
         }
-        boolean cEnreg=cRegistre.enregistrer(key);
-        if (cEnreg == false){
+        if (!cRegistre.enregistrer(key)){
             return ResponseEntity.status(409).body(new Reponse("REFUSE","DEJA_TRAITE"));
         }
         return ResponseEntity.status(200).body(new Reponse("AUTORISE",null));
