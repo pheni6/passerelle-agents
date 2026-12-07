@@ -6,12 +6,12 @@ import java.time.Instant;
 import java.time.ZoneId;
 import java.time.ZoneOffset;
 
-/** Horloge de test qu'on fait avancer à la main : pas de Thread.sleep dans les tests. */
-class HorlogeReglable extends Clock {
+/** Horloge de test qu'on fait avancer à la main : pas de Thread.sleep dans les tests (publique : servie aussi aux tests des contrôleurs). */
+public class HorlogeReglable extends Clock {
 
     private Instant maintenant = Instant.parse("2026-12-07T10:00:00Z");
 
-    void avancer(Duration d) {
+    public void avancer(Duration d) {
         maintenant = maintenant.plus(d);
     }
 

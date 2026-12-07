@@ -4,11 +4,15 @@ import fr.passerelle.audit.JournalAudit;
 import fr.passerelle.droits.ControleDroits;
 import fr.passerelle.idempotence.RegistreIdempotence;
 import fr.passerelle.limites.ControlePlafond;
+import fr.passerelle.validation.FileValidation;
+import fr.passerelle.validation.RegleValidation;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 import java.math.BigDecimal;
+import java.time.Clock;
+import java.time.Duration;
 import java.util.Map;
 import java.util.Set;
 
@@ -37,5 +41,13 @@ public class ConfigurationPasserelle {
     public JournalAudit getJournalAudit(){
         JournalAudit journal = new JournalAudit();
         return journal;
+    }
+    @Bean
+    public RegleValidation getRegleValidation(@Value("${passerelle.seuil-validation}") BigDecimal seuil) {
+        return new RegleValidation(seuil);
+    }
+    @Bean
+    public FileValidation getFileValidation() {
+        return new FileValidation(Duration.ofMinutes(30), Clock.systemUTC());
     }
 }

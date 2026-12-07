@@ -20,6 +20,10 @@ import fr.passerelle.audit.JournalAudit;
 import fr.passerelle.droits.ControleDroits;
 import fr.passerelle.idempotence.RegistreIdempotence;
 import fr.passerelle.limites.ControlePlafond;
+import fr.passerelle.validation.FileValidation;
+import fr.passerelle.validation.RegleValidation;
+import java.time.Clock;
+import java.time.Duration;
 
 /**
  * E4, étape 2 : chaque décision de la passerelle est écrite au journal,
@@ -39,7 +43,9 @@ class PasserelleControllerAuditTest {
                     new ControleDroits(Map.of("agent-contestation", Set.of("rembourser"))),
                     new ControlePlafond(new BigDecimal("150.00")),
                     new RegistreIdempotence(),
-                    journal))
+                    journal,
+                    new FileValidation(Duration.ofMinutes(30), Clock.systemUTC()),
+                    new RegleValidation(new BigDecimal("100.00"))))
             .build();
 
     private ResultActions envoyer(String agent, String cle, String montant, String commentaire) throws Exception {

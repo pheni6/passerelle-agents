@@ -17,6 +17,10 @@ import fr.passerelle.audit.JournalAudit;
 import fr.passerelle.droits.ControleDroits;
 import fr.passerelle.idempotence.RegistreIdempotence;
 import fr.passerelle.limites.ControlePlafond;
+import fr.passerelle.validation.FileValidation;
+import fr.passerelle.validation.RegleValidation;
+import java.time.Clock;
+import java.time.Duration;
 import java.util.UUID;
 
 
@@ -40,7 +44,9 @@ class PasserelleControllerTest {
                     new ControleDroits(Map.of("agent-contestation", Set.of("rembourser"))),
                     new ControlePlafond(new BigDecimal("150.00")),
                     new RegistreIdempotence(),
-                    new JournalAudit()))
+                    new JournalAudit(),
+                    new FileValidation(Duration.ofMinutes(30), Clock.systemUTC()),
+                    new RegleValidation(new BigDecimal("100.00"))))
             .build();
 
     private static String demande(String agent, String dossierDemande,

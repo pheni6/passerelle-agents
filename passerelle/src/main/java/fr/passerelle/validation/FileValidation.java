@@ -30,22 +30,19 @@ public class FileValidation {
         }
         return att.statut();
     }
-    public synchronized boolean valider(String id){
+    private boolean decider(String id,StatutValidation nouveauStatut ) {
         Attente att=attentes.get(id);
         StatutValidation statut=statut(id);
         if (statut!=StatutValidation.EN_ATTENTE){
             return false;
         }
-        attentes.put(id,new Attente(att.description(),StatutValidation.VALIDEE,att.echeance()));
+        attentes.put(id,new Attente(att.description(),nouveauStatut,att.echeance()));
         return true;
     }
+    public synchronized boolean valider(String id){
+       return decider(id,StatutValidation.VALIDEE);
+    }
     public synchronized boolean refuser(String id){
-        Attente att=attentes.get(id);
-        StatutValidation statut=statut(id);
-        if (statut!=StatutValidation.EN_ATTENTE){
-            return false;
-        }
-        attentes.put(id,new Attente(att.description(),StatutValidation.REFUSEE,att.echeance()));
-        return true;
+       return decider(id,StatutValidation.REFUSEE);
     }
 }
