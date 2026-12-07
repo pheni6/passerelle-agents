@@ -11,4 +11,8 @@ public class ControlePlafond {
 
         return (montant!=null &&  montant.compareTo(new BigDecimal(0)) >0  && montant.compareTo(plafond) <=0);
     }
+
+    public BigDecimal getPlafond() {
+        return plafond;
+    }
 }

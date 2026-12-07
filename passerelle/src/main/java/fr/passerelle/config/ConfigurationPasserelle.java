@@ -1,5 +1,6 @@
 package fr.passerelle.config;
 
+import fr.passerelle.audit.JournalAudit;
 import fr.passerelle.droits.ControleDroits;
 import fr.passerelle.idempotence.RegistreIdempotence;
 import fr.passerelle.limites.ControlePlafond;
@@ -30,5 +31,11 @@ public class ConfigurationPasserelle {
     public RegistreIdempotence getRegistreIdempotence(){
         RegistreIdempotence registre = new RegistreIdempotence();
         return registre;
+    }
+
+    @Bean
+    public JournalAudit getJournalAudit(){
+        JournalAudit journal = new JournalAudit();
+        return journal;
     }
 }

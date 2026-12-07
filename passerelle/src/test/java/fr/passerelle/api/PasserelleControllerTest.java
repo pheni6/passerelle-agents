@@ -13,6 +13,7 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
+import fr.passerelle.audit.JournalAudit;
 import fr.passerelle.droits.ControleDroits;
 import fr.passerelle.idempotence.RegistreIdempotence;
 import fr.passerelle.limites.ControlePlafond;
@@ -38,7 +39,8 @@ class PasserelleControllerTest {
             new PasserelleController(
                     new ControleDroits(Map.of("agent-contestation", Set.of("rembourser"))),
                     new ControlePlafond(new BigDecimal("150.00")),
-                    new RegistreIdempotence()))
+                    new RegistreIdempotence(),
+                    new JournalAudit()))
             .build();
 
     private static String demande(String agent, String dossierDemande,
