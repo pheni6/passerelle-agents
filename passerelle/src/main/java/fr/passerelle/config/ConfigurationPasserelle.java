@@ -47,7 +47,7 @@ public class ConfigurationPasserelle {
         return new RegleValidation(seuil);
     }
     @Bean
-    public FileValidation getFileValidation() {
-        return new FileValidation(Duration.ofMinutes(30), Clock.systemUTC());
+    public FileValidation getFileValidation(@Value("${passerelle.validation.delai}") Duration delai) {
+        return new FileValidation(delai, Clock.systemUTC());
     }
 }

@@ -9,6 +9,11 @@ import java.util.concurrent.ConcurrentHashMap;
 
 public class FileValidation {
     private final Duration delai;
+
+    public Duration delai() {
+        return delai;
+    }
+
     private final Clock horloge;
     private final Map<String, Attente> attentes = new ConcurrentHashMap<>();
     public FileValidation(Duration delai, Clock horloge) {
