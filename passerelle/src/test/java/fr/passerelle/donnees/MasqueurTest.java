@@ -66,6 +66,13 @@ class MasqueurTest {
     }
 
     @Test
+    void texte_vide_est_accepte_et_reste_vide() {
+        // Un commentaire vide est le cas courant : il ne doit pas provoquer d'erreur.
+        assertEquals("", masqueur.masquer(""));
+        assertEquals("   ", masqueur.masquer("   "));
+    }
+
+    @Test
     void texte_null_est_refuse() {
         assertThrows(IllegalArgumentException.class, () -> masqueur.masquer(null));
     }
