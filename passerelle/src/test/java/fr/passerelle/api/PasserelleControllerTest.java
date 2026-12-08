@@ -14,6 +14,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
 import fr.passerelle.audit.JournalAudit;
+import fr.passerelle.donnees.Masqueur;
 import fr.passerelle.droits.ControleDroits;
 import fr.passerelle.idempotence.RegistreIdempotence;
 import fr.passerelle.limites.ControlePlafond;
@@ -46,7 +47,8 @@ class PasserelleControllerTest {
                     new RegistreIdempotence(),
                     new JournalAudit(),
                     new FileValidation(Duration.ofMinutes(30), Clock.systemUTC()),
-                    new RegleValidation(new BigDecimal("100.00"))))
+                    new RegleValidation(new BigDecimal("100.00")),
+                    new Masqueur()))
             .build();
 
     private static String demande(String agent, String dossierDemande,

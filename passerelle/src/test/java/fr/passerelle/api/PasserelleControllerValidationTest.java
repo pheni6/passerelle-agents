@@ -20,6 +20,7 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import com.jayway.jsonpath.JsonPath;
 
 import fr.passerelle.audit.JournalAudit;
+import fr.passerelle.donnees.Masqueur;
 import fr.passerelle.droits.ControleDroits;
 import fr.passerelle.idempotence.RegistreIdempotence;
 import fr.passerelle.limites.ControlePlafond;
@@ -50,7 +51,8 @@ class PasserelleControllerValidationTest {
                     new RegistreIdempotence(),
                     journal,
                     file,
-                    new RegleValidation(new BigDecimal("100.00"))))
+                    new RegleValidation(new BigDecimal("100.00")),
+                    new Masqueur()))
             .build();
 
     private ResultActions envoyer(String cle, String montant, String commentaire) throws Exception {

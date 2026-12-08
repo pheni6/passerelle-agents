@@ -1,6 +1,7 @@
 package fr.passerelle.config;
 
 import fr.passerelle.audit.JournalAudit;
+import fr.passerelle.donnees.Masqueur;
 import fr.passerelle.droits.ControleDroits;
 import fr.passerelle.idempotence.RegistreIdempotence;
 import fr.passerelle.limites.ControlePlafond;
@@ -49,5 +50,9 @@ public class ConfigurationPasserelle {
     @Bean
     public FileValidation getFileValidation(@Value("${passerelle.validation.delai}") Duration delai) {
         return new FileValidation(delai, Clock.systemUTC());
+    }
+    @Bean
+    public Masqueur getMasqueur() {
+        return new Masqueur();
     }
 }

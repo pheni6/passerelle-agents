@@ -1,6 +1,7 @@
 package fr.passerelle.api;
 
 import fr.passerelle.audit.JournalAudit;
+import fr.passerelle.donnees.Masqueur;
 import fr.passerelle.idempotence.RegistreIdempotence;
 import fr.passerelle.validation.FileValidation;
 import fr.passerelle.validation.MotifValidation;
@@ -22,17 +23,19 @@ public class PasserelleController {
     private final JournalAudit cJournal;
     private final FileValidation cFile;
     private final RegleValidation cRegle;
-    public PasserelleController(ControleDroits cDroits, ControlePlafond cPlafonds, RegistreIdempotence cRegistre, JournalAudit cJournal, FileValidation file, RegleValidation regle) {
+    private final Masqueur cMasqueur;
+    public PasserelleController(ControleDroits cDroits, ControlePlafond cPlafonds, RegistreIdempotence cRegistre, JournalAudit cJournal, FileValidation file, RegleValidation regle,Masqueur masqueur) {
         this.cDroits = cDroits;
         this.cPlafonds = cPlafonds;
         this.cRegistre = cRegistre;
         this.cJournal = cJournal;
         this.cFile=file;
         this.cRegle = regle;
+        this.cMasqueur = masqueur;
     }
 
     private ResponseEntity<Reponse> decider(int statut,String decision,String motif,Demande d,String cle,String idValidation){
-        String cAudit="agent="+d.agent()+"|dossier="+d.dossierDemande()+"|montant="+d.montant()+"|commentaire="+d.commentaire()+"|modele="+d.versionModele()+"|cle="+cle+"|decision="+decision+"|motif="+motif+"|plafond="+cPlafonds.getPlafond()+"|validation="+idValidation;
+        String cAudit="agent="+d.agent()+"|dossier="+d.dossierDemande()+"|montant="+d.montant()+"|commentaire="+cMasqueur.masquer(d.commentaire())+"|modele="+d.versionModele()+"|cle="+cle+"|decision="+decision+"|motif="+motif+"|plafond="+cPlafonds.getPlafond()+"|validation="+idValidation;
         cJournal.ajouter(cAudit);
         return ResponseEntity.status(statut).body(new Reponse(decision,motif,idValidation));
     }
