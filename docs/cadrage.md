@@ -135,10 +135,3 @@ Documenté comme limite, pas codé en v1.
   (p50, p95).
 - Nombre d'actions bloquées, par motif.
 - Coût en jetons par dossier.
-
-
-## 7. Questions ouvertes
-
-À remplir par Arnauld :
-
--

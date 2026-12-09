@@ -1,0 +1,62 @@
+# Passerelle de contrôle pour agents IA
+
+Un agent IA qui agit dans un SI bancaire doit être contrôlé
+par autre chose que son prompt. Cette passerelle se place entre
+l'agent et le SI : chaque appel de l'agent passe par elle, et
+c'est elle qui décide s'il est exécuté, bloqué ou mis en attente
+d'une validation humaine.
+
+Cas d'usage : la contestation d'une opération carte. L'agent
+instruit le dossier et propose un remboursement ; la passerelle
+vérifie qu'il en a le droit.
+
+Projet personnel, non industrialisé : les transactions et le SI
+sont simulés.
+
+## Ce que fait la passerelle
+
+| Exigence | Ce qui est contrôlé |
+|---|---|
+| E1 Droits | l'agent n'appelle que les outils autorisés, sur le dossier en cours |
+| E2 Limites | plafond appliqué par la passerelle, jamais par le prompt (configurable) |
+| E3 Idempotence | une clé par action d'écriture : jamais deux remboursements |
+| E4 Audit | journal chaîné par SHA-256 : une ligne modifiée casse la chaîne |
+| E5 Validation humaine | au-dessus d'un seuil, un conseiller valide ou refuse, avec expiration |
+| E6 Données personnelles | numéro de carte et IBAN masqués avant d'écrire au journal |
+
+Prochaine étape : E7, budget par agent et arrêt d'urgence.
+
+## Stack
+
+Java 21, Spring Boot 4, Maven. 97 tests, écrits en TDD.
+
+## Lancer
+
+```bash
+cd passerelle
+./mvnw test             # la suite complète
+./mvnw spring-boot:run  # la passerelle sur le port 8080
+```
+
+Exemple d'appel :
+
+```bash
+curl -X POST localhost:8080/outils/rembourser \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: 42" \
+  -d '{"agent":"agent-contestation","dossierEnCours":"D1","dossierDemande":"D1","montant":120.00,"commentaire":"","versionModele":"v1"}'
+```
+
+Autres points d'entrée : `GET /audit`,
+`POST /validations/{id}/valider`, `POST /validations/{id}/refuser`.
+
+Réglages (`application.properties`) : `passerelle.plafond`,
+`passerelle.seuil-validation`, `passerelle.validation.delai`.
+
+## Documentation
+
+- [Note de cadrage](docs/cadrage.md) : le problème, les acteurs, les exigences.
+- [ADR-001](docs/adr/0001-passerelle-centrale.md) : une passerelle centrale
+  plutôt que des garde-fous dans chaque agent.
+- [ADR-002](docs/adr/0002-langages.md) : Java 21 / Spring pour la passerelle,
+  Python pour l'agent de démonstration.
