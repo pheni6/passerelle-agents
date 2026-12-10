@@ -64,7 +64,7 @@ public class BudgetAgents {
 
     }
 
-    public void retablir(String agent) {
+    public synchronized void retablir(String agent) {
 
         coutsAgents.put(agent,new EtatAgent(new BigDecimal(0),null));
 
