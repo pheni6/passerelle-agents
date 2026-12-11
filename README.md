@@ -24,11 +24,12 @@ sont simulés.
 | E5 Validation humaine | au-dessus d'un seuil, un conseiller valide ou refuse, avec expiration |
 | E6 Données personnelles | numéro de carte et IBAN masqués avant d'écrire au journal |
 
-Prochaine étape : E7, budget par agent et arrêt d'urgence.
+En cours : E7, budget par agent et arrêt d'urgence (le module
+de budget est écrit et testé, pas encore branché dans la passerelle).
 
 ## Stack
 
-Java 21, Spring Boot 4, Maven. 97 tests, écrits en TDD.
+Java 21, Spring Boot 4, Maven. 111 tests, écrits en TDD.
 
 ## Lancer
 
