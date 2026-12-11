@@ -119,6 +119,18 @@ Le dossier bascule
 dans la file des conseillers.
 Documenté comme limite, pas codé en v1.
 
+### E10 — Analyse de risques EBIOS RM (v2)
+
+Analyse selon la méthode EBIOS Risk Manager
+de l'ANSSI, dans docs/ebios-rm.md,
+avec ses 5 ateliers :
+socle de sécurité, sources de risque,
+scénarios stratégiques, scénarios opérationnels,
+traitement du risque.
+Chaque mesure retenue est reliée
+à une exigence (E1 à E9) ou notée
+comme risque résiduel accepté.
+
 
 ## 5. Hors périmètre
 

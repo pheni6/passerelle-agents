@@ -26,6 +26,8 @@ sont simulés.
 
 En cours : E7, budget par agent et arrêt d'urgence (le module
 de budget est écrit et testé, pas encore branché dans la passerelle).
+Ensuite : E8 (dossiers de référence rejoués en CI) et E10 (analyse
+de risques EBIOS RM, voir la note de cadrage).
 
 ## Stack
 
