@@ -23,15 +23,16 @@ sont simulés.
 | E4 Audit | journal chaîné par SHA-256 : une ligne modifiée casse la chaîne |
 | E5 Validation humaine | au-dessus d'un seuil, un conseiller valide ou refuse, avec expiration |
 | E6 Données personnelles | numéro de carte et IBAN masqués avant d'écrire au journal |
+| E7 Budget | un budget par agent : au-delà, refus (429) puis agent coupé ; arrêt d'urgence global (503) |
 
-En cours : E7, budget par agent et arrêt d'urgence (le module
-de budget est écrit et testé, pas encore branché dans la passerelle).
+En cours : les routes d'administration d'E7 (déclencher et lever
+l'arrêt d'urgence, rétablir un agent coupé).
 Ensuite : E8 (dossiers de référence rejoués en CI) et E10 (analyse
 de risques EBIOS RM, voir la note de cadrage).
 
 ## Stack
 
-Java 21, Spring Boot 4, Maven. 111 tests, écrits en TDD.
+Java 21, Spring Boot 4, Maven. 125 tests, écrits en TDD.
 
 ## Lancer
 
@@ -54,7 +55,8 @@ Autres points d'entrée : `GET /audit`,
 `POST /validations/{id}/valider`, `POST /validations/{id}/refuser`.
 
 Réglages (`application.properties`) : `passerelle.plafond`,
-`passerelle.seuil-validation`, `passerelle.validation.delai`.
+`passerelle.seuil-validation`, `passerelle.validation.delai`,
+`passerelle.budget-agent`, `passerelle.cout-appel`.
 
 ## Documentation
 
