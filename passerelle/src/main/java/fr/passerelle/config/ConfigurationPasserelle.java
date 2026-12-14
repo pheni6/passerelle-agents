@@ -1,6 +1,7 @@
 package fr.passerelle.config;
 
 import fr.passerelle.audit.JournalAudit;
+import fr.passerelle.cout.BudgetAgents;
 import fr.passerelle.donnees.Masqueur;
 import fr.passerelle.droits.ControleDroits;
 import fr.passerelle.idempotence.RegistreIdempotence;
@@ -54,5 +55,9 @@ public class ConfigurationPasserelle {
     @Bean
     public Masqueur getMasqueur() {
         return new Masqueur();
+    }
+    @Bean
+    public BudgetAgents getBudget(@Value("${passerelle.budget-agent}") BigDecimal budget) {
+        return new BudgetAgents(budget);
     }
 }
