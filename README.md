@@ -23,16 +23,18 @@ sont simulés.
 | E4 Audit | journal chaîné par SHA-256 : une ligne modifiée casse la chaîne |
 | E5 Validation humaine | au-dessus d'un seuil, un conseiller valide ou refuse, avec expiration |
 | E6 Données personnelles | numéro de carte et IBAN masqués avant d'écrire au journal |
-| E7 Budget | un budget par agent : au-delà, refus (429) puis agent coupé ; arrêt d'urgence global (503) |
+| E7 Budget | un budget par agent : au-delà, refus (429) puis agent coupé ; arrêt d'urgence global (503), déclenché et levé par une route d'administration journalisée |
 
-En cours : les routes d'administration d'E7 (déclencher et lever
-l'arrêt d'urgence, rétablir un agent coupé).
+Limite de la v1 : les routes `/admin/*` ne sont pas protégées.
+En production, elles demanderaient une authentification forte et un
+rôle distinct de celui des agents.
+
 Ensuite : E8 (dossiers de référence rejoués en CI) et E10 (analyse
 de risques EBIOS RM, voir la note de cadrage).
 
 ## Stack
 
-Java 21, Spring Boot 4, Maven. 125 tests, écrits en TDD.
+Java 21, Spring Boot 4, Maven. 130 tests, écrits en TDD.
 
 ## Lancer
 
@@ -52,7 +54,8 @@ curl -X POST localhost:8080/outils/rembourser \
 ```
 
 Autres points d'entrée : `GET /audit`,
-`POST /validations/{id}/valider`, `POST /validations/{id}/refuser`.
+`POST /validations/{id}/valider`, `POST /validations/{id}/refuser`,
+`POST` et `DELETE /admin/arret-urgence`, `POST /admin/agents/{agent}/retablir`.
 
 Réglages (`application.properties`) : `passerelle.plafond`,
 `passerelle.seuil-validation`, `passerelle.validation.delai`,
