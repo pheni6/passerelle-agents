@@ -24,17 +24,22 @@ sont simulés.
 | E5 Validation humaine | au-dessus d'un seuil, un conseiller valide ou refuse, avec expiration |
 | E6 Données personnelles | numéro de carte et IBAN masqués avant d'écrire au journal |
 | E7 Budget | un budget par agent : au-delà, refus (429) puis agent coupé ; arrêt d'urgence global (503), déclenché et levé par une route d'administration journalisée |
+| E8 Régression | 11 dossiers de référence (cas limites 100,00 / 100,01 / 150,00 / 150,01, droits, clé absente, doute) rejoués à chaque push par GitHub Actions |
 
 Limite de la v1 : les routes `/admin/*` ne sont pas protégées.
 En production, elles demanderaient une authentification forte et un
 rôle distinct de celui des agents.
 
-Ensuite : E8 (dossiers de référence rejoués en CI) et E10 (analyse
-de risques EBIOS RM, voir la note de cadrage).
+Limite vue grâce au banc de régression : un seul motif par décision.
+À 120 € avec un commentaire suspect, le conseiller voit SEUIL mais pas
+le doute. Une v2 renverrait la liste des motifs.
+
+Ensuite : E10 (analyse de risques EBIOS RM, voir la note de cadrage).
 
 ## Stack
 
-Java 21, Spring Boot 4, Maven. 130 tests, écrits en TDD.
+Java 21, Spring Boot 4, Maven. 142 tests, écrits en TDD, dont les dossiers de référence
+(`src/test/resources/regression/dossiers.csv`).
 
 ## Lancer
 

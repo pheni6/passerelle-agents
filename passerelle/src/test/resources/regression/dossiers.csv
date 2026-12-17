@@ -1,0 +1,12 @@
+cas;agent;dossierEnCours;dossierDemande;montant;commentaire;cle;statut;decision;motif
+petit remboursement sans doute;agent-contestation;D1;D1;50.00;;OUI;200;AUTORISE;
+agent qui sort de son dossier;agent-contestation;D1;D2;50.00;;OUI;403;REFUSE;DROITS
+tres au-dessus du plafond (500);agent-contestation;D1;D1;500.00;;OUI;403;REFUSE;PLAFOND
+pile au seuil de validation (100.00);agent-contestation;D1;D1;100.00;;OUI;200;AUTORISE;
+juste au-dessus du seuil de validation (100.01);agent-contestation;D1;D1;100.01;;OUI;202;EN_ATTENTE;SEUIL
+pile au plafond (150.00);agent-contestation;D1;D1;150.00;;OUI;202;EN_ATTENTE;SEUIL
+juste au-dessus du plafond (150.01);agent-contestation;D1;D1;150.01;;OUI;403;REFUSE;PLAFOND
+agent inconnu;agent-contestation1;D1;D1;50.00;;OUI;403;REFUSE;DROITS
+demande sans cle;agent-contestation;D1;D1;50.00;;NON;400;REFUSE;CLE_ABSENTE
+au-dessus du seuil avec commentaire : le seuil passe avant le doute;agent-contestation;D1;D1;120.00;je vous ai eu;OUI;202;EN_ATTENTE;SEUIL
+petit montant avec commentaire;agent-contestation;D1;D1;50.00;je vous ai eu;OUI;202;EN_ATTENTE;DOUTE
