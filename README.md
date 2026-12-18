@@ -30,17 +30,17 @@ Limite de la v1 : les routes `/admin/*` ne sont pas protégées.
 En production, elles demanderaient une authentification forte et un
 rôle distinct de celui des agents.
 
-Limite vue grâce au banc de régression, puis corrigée dans la réponse :
+Limite vue grâce au banc de régression, puis corrigée :
 à 120 € avec un commentaire suspect, on ne voyait que SEUIL. Le champ
 `motifs` donne maintenant la liste complète ; `motif` ne change pas, pour
-ne pas casser ceux qui le lisent. Le journal d'audit ne note encore que
-le premier motif.
+ne pas casser ceux qui le lisent. Le journal d'audit garde aussi la
+liste complète.
 
 Ensuite : E10 (analyse de risques EBIOS RM, voir la note de cadrage).
 
 ## Stack
 
-Java 21, Spring Boot 4, Maven. 149 tests, écrits en TDD, dont les dossiers de référence
+Java 21, Spring Boot 4, Maven. 151 tests, écrits en TDD, dont les dossiers de référence
 (`src/test/resources/regression/dossiers.csv`).
 
 ## Lancer

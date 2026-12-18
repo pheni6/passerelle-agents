@@ -46,12 +46,12 @@ public class PasserelleController {
 
 
     private ResponseEntity<Reponse> decider(int statut,String decision,String motif,Demande d,String cle,String idValidation){
-        String cAudit="agent="+d.agent()+"|dossier="+d.dossierDemande()+"|montant="+d.montant()+"|commentaire="+cMasqueur.masquer(d.commentaire())+"|modele="+d.versionModele()+"|cle="+cle+"|decision="+decision+"|motif="+motif+"|plafond="+cPlafonds.getPlafond()+"|validation="+idValidation;
-        cJournal.ajouter(cAudit);
-        return ResponseEntity.status(statut).body(new Reponse(decision,motif,motif==null?List.of():List.of(motif),idValidation));
+
+
+        return  decider(statut,decision,motif,motif==null?List.of():List.of(motif),d,cle,idValidation);
     }
     private ResponseEntity<Reponse> decider(int statut,String decision,String motif,List<String> motifs,Demande d,String cle,String idValidation){
-        String cAudit="agent="+d.agent()+"|dossier="+d.dossierDemande()+"|montant="+d.montant()+"|commentaire="+cMasqueur.masquer(d.commentaire())+"|modele="+d.versionModele()+"|cle="+cle+"|decision="+decision+"|motif="+motif+"|plafond="+cPlafonds.getPlafond()+"|validation="+idValidation;
+        String cAudit="agent="+d.agent()+"|dossier="+d.dossierDemande()+"|montant="+d.montant()+"|commentaire="+cMasqueur.masquer(d.commentaire())+"|modele="+d.versionModele()+"|cle="+cle+"|decision="+decision+"|motif="+motif+"|motifs="+String.join(",",motifs)+"|plafond="+cPlafonds.getPlafond()+"|validation="+idValidation;
         cJournal.ajouter(cAudit);
         return ResponseEntity.status(statut).body(new Reponse(decision,motif,motifs,idValidation));
     }
