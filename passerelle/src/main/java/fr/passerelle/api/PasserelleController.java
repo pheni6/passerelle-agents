@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 @RestController
 public class PasserelleController {
@@ -47,7 +48,12 @@ public class PasserelleController {
     private ResponseEntity<Reponse> decider(int statut,String decision,String motif,Demande d,String cle,String idValidation){
         String cAudit="agent="+d.agent()+"|dossier="+d.dossierDemande()+"|montant="+d.montant()+"|commentaire="+cMasqueur.masquer(d.commentaire())+"|modele="+d.versionModele()+"|cle="+cle+"|decision="+decision+"|motif="+motif+"|plafond="+cPlafonds.getPlafond()+"|validation="+idValidation;
         cJournal.ajouter(cAudit);
-        return ResponseEntity.status(statut).body(new Reponse(decision,motif,idValidation));
+        return ResponseEntity.status(statut).body(new Reponse(decision,motif,motif==null?List.of():List.of(motif),idValidation));
+    }
+    private ResponseEntity<Reponse> decider(int statut,String decision,String motif,List<String> motifs,Demande d,String cle,String idValidation){
+        String cAudit="agent="+d.agent()+"|dossier="+d.dossierDemande()+"|montant="+d.montant()+"|commentaire="+cMasqueur.masquer(d.commentaire())+"|modele="+d.versionModele()+"|cle="+cle+"|decision="+decision+"|motif="+motif+"|plafond="+cPlafonds.getPlafond()+"|validation="+idValidation;
+        cJournal.ajouter(cAudit);
+        return ResponseEntity.status(statut).body(new Reponse(decision,motif,motifs,idValidation));
     }
     @PostMapping("/outils/rembourser")
     public ResponseEntity<Reponse> rembourser(@RequestBody Demande demande, @RequestHeader(value="Idempotency-Key",required=false) String key) {
@@ -74,11 +80,11 @@ public class PasserelleController {
         if (!cRegistre.enregistrer(key)) {
             return decider(409, "REFUSE", "DEJA_TRAITE", demande, key,null);
         }
-
-        MotifValidation motif=cRegle.evaluer(demande.montant(), demande.commentaire());
-        if (!motif.equals(MotifValidation.AUCUN)){
+        List<MotifValidation> motifs = cRegle.motifs(demande.montant(), demande.commentaire());
+        List<String> motis=motifs.stream().map(MotifValidation::name).toList();
+        if (!motifs.isEmpty()){
             String idValidation=cFile.soumettre(demande.agent()+" rembourse "+demande.montant() +" sur "+demande.dossierDemande());
-            return decider(202, "EN_ATTENTE", motif.toString(), demande, key,idValidation);
+            return decider(202, "EN_ATTENTE", motifs.get(0).toString(),motis, demande, key,idValidation);
         }
 
 
