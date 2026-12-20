@@ -90,7 +90,9 @@ class ValidationControllerTest {
         mvc.perform(post("/validations/{id}/refuser", b));
 
         assertThat(journal.entrees()).hasSize(2);
-        assertThat(journal.entrees().get(0).contenu()).contains("validation=" + a, "decision=VALIDEE");
-        assertThat(journal.entrees().get(1).contenu()).contains("validation=" + b, "decision=REFUSE", "motif=EXPIREE");
+        assertThat(journal.entrees().get(0).contenu())
+                .isEqualTo("{\"validation\":\"" + a + "\",\"decision\":\"VALIDEE\"}");
+        assertThat(journal.entrees().get(1).contenu())
+                .isEqualTo("{\"validation\":\"" + b + "\",\"decision\":\"REFUSE\",\"motif\":\"EXPIREE\"}");
     }
 }
