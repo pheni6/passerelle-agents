@@ -29,6 +29,8 @@ import fr.passerelle.idempotence.RegistreIdempotence;
 import fr.passerelle.limites.ControlePlafond;
 import fr.passerelle.validation.FileValidation;
 import fr.passerelle.validation.RegleValidation;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
 
 /**
  * E7, étape 2b : les routes d'administration du budget.
@@ -38,7 +40,7 @@ import fr.passerelle.validation.RegleValidation;
  * POST   /admin/agents/{agent}/retablir → 200 {"action":"AGENT_RETABLI","agent":"..."}
  *
  * Chaque action est écrite au journal d'audit :
- * admin=ARRET_URGENCE_ACTIF|agent=null
+ * {"admin":"ARRET_URGENCE_ACTIF","agent":null}
  *
  * Limite v1 (à écrire dans le README) : ces routes ne sont pas protégées.
  */
@@ -101,15 +103,26 @@ class AdminControllerTest {
     @Test
     void chaque_action_d_admin_est_journalisee() throws Exception {
         mvc.perform(post("/admin/arret-urgence"));
-        assertThat(derniereEntree()).isEqualTo("admin=ARRET_URGENCE_ACTIF|agent=null");
+        assertThat(derniereEntree()).isEqualTo("{\"admin\":\"ARRET_URGENCE_ACTIF\",\"agent\":null}");
 
         mvc.perform(delete("/admin/arret-urgence"));
-        assertThat(derniereEntree()).isEqualTo("admin=ARRET_URGENCE_LEVE|agent=null");
+        assertThat(derniereEntree()).isEqualTo("{\"admin\":\"ARRET_URGENCE_LEVE\",\"agent\":null}");
 
         mvc.perform(post("/admin/agents/agent-x/retablir"));
-        assertThat(derniereEntree()).isEqualTo("admin=AGENT_RETABLI|agent=agent-x");
+        assertThat(derniereEntree()).isEqualTo("{\"admin\":\"AGENT_RETABLI\",\"agent\":\"agent-x\"}");
 
         assertThat(journal.verifier()).isTrue();
+    }
+
+    @Test
+    void un_nom_d_agent_piege_ne_cree_pas_de_champ() throws Exception {
+        String piege = "x\",\"admin\":\"ARRET_URGENCE_LEVE";
+        mvc.perform(post("/admin/agents/{agent}/retablir", piege)).andExpect(status().isOk());
+
+        JsonNode relu = JsonMapper.shared().readTree(derniereEntree());
+        assertThat(relu.size()).isEqualTo(2);
+        assertThat(relu.get("admin").asString()).isEqualTo("AGENT_RETABLI");
+        assertThat(relu.get("agent").asString()).isEqualTo(piege);
     }
 
     @Test

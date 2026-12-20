@@ -1,5 +1,6 @@
 package fr.passerelle.api;
 
+import fr.passerelle.audit.FormatAudit;
 import fr.passerelle.audit.JournalAudit;
 import fr.passerelle.cout.BudgetAgents;
 import org.springframework.http.ResponseEntity;
@@ -7,6 +8,8 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.*;
 
 @RestController
 public class AdminController {
@@ -18,7 +21,13 @@ public class AdminController {
         this.cJournal = cJournal;
     }
     private ResponseEntity<ReponseAdmin> repondre(String decision,String agent) {
-        cJournal.ajouter("admin="+decision+"|agent="+agent);
+        Map<String,Object> champs = new LinkedHashMap<String, Object>();
+
+
+        champs.put("admin",decision);
+        champs.put("agent",agent);
+
+        cJournal.ajouter(FormatAudit.enJson(champs));
         return ResponseEntity.ok(new ReponseAdmin(decision, agent));
     }
     @PostMapping("/admin/arret-urgence")
