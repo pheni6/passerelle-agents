@@ -93,7 +93,7 @@ class PasserelleControllerMotifsTest {
 
         assertThat(journal.entrees()).hasSize(1);
         assertThat(journal.entrees().get(0).contenu())
-                .contains("|motif=SEUIL|", "|motifs=SEUIL,DOUTE|");
+                .contains("\"motif\":\"SEUIL\"", "\"motifs\":[\"SEUIL\",\"DOUTE\"]");
     }
 
     @Test
@@ -101,6 +101,6 @@ class PasserelleControllerMotifsTest {
         envoyer("80.00", "").andExpect(status().isOk());
 
         assertThat(journal.entrees()).hasSize(1);
-        assertThat(journal.entrees().get(0).contenu()).contains("|motifs=|");
+        assertThat(journal.entrees().get(0).contenu()).contains("\"motifs\":[]");
     }
 }

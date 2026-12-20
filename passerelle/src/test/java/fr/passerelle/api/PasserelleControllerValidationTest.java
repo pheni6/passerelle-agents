@@ -126,6 +126,6 @@ class PasserelleControllerValidationTest {
 
         assertThat(journal.entrees()).hasSize(1);
         assertThat(journal.entrees().get(0).contenu())
-                .contains("decision=EN_ATTENTE", "motif=SEUIL", "validation=" + id, "montant=120.00");
+                .contains("\"decision\":\"EN_ATTENTE\"", "\"motif\":\"SEUIL\"", "\"validation\":\"" + id + "\"", "\"montant\":120.00");
     }
 }

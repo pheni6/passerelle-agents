@@ -76,7 +76,7 @@ class PasserelleControllerMasquageTest {
     void la_carte_du_commentaire_n_arrive_pas_au_journal() throws Exception {
         envoyer("agent-contestation", "50.00", "Carte 4970 1012 3456 7890 debitee deux fois");
         String contenu = seuleEntree();
-        assertThat(contenu).contains("commentaire=Carte [CARTE] debitee deux fois");
+        assertThat(contenu).contains("\"commentaire\":\"Carte [CARTE] debitee deux fois");
         assertThat(contenu).doesNotContain("4970");
     }
 
@@ -84,7 +84,7 @@ class PasserelleControllerMasquageTest {
     void l_iban_du_commentaire_n_arrive_pas_au_journal() throws Exception {
         envoyer("agent-contestation", "50.00", "Rembourser sur FR76 3000 6000 0112 3456 7890 189");
         String contenu = seuleEntree();
-        assertThat(contenu).contains("commentaire=Rembourser sur [IBAN]");
+        assertThat(contenu).contains("\"commentaire\":\"Rembourser sur [IBAN]");
         assertThat(contenu).doesNotContain("FR76");
     }
 
@@ -93,7 +93,7 @@ class PasserelleControllerMasquageTest {
         envoyer("agent-inconnu", "50.00", "Carte 4970101234567890")
                 .andExpect(status().isForbidden());
         String contenu = seuleEntree();
-        assertThat(contenu).contains("decision=REFUSE", "commentaire=Carte [CARTE]");
+        assertThat(contenu).contains("\"decision\":\"REFUSE\"", "\"commentaire\":\"Carte [CARTE]");
         assertThat(contenu).doesNotContain("4970101234567890");
     }
 
@@ -108,7 +108,7 @@ class PasserelleControllerMasquageTest {
     @Test
     void un_commentaire_sans_donnee_sensible_est_journalise_tel_quel() throws Exception {
         envoyer("agent-contestation", "50.00", "Client de bonne foi");
-        assertThat(seuleEntree()).contains("commentaire=Client de bonne foi");
+        assertThat(seuleEntree()).contains("\"commentaire\":\"Client de bonne foi");
     }
     @Test
     void une_demande_sans_commentaire_est_traitee_et_journalisee() throws Exception {
@@ -128,6 +128,6 @@ class PasserelleControllerMasquageTest {
                         .header("Idempotency-Key", "cle-sans-commentaire")
                         .content(json))
                 .andExpect(status().isOk());
-        assertThat(seuleEntree()).contains("commentaire=|", "decision=AUTORISE");
+        assertThat(seuleEntree()).contains("\"commentaire\":\"\"", "\"decision\":\"AUTORISE\"");
     }
 }

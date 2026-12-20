@@ -152,9 +152,9 @@ class PasserelleControllerBudgetTest {
         envoyer("agent-contestation");
         envoyer("agent-contestation");
         assertThat(derniereEntree())
-                .contains("agent=agent-contestation")
-                .contains("decision=REFUSE")
-                .contains("motif=BUDGET_DEPASSE");
+                .contains("\"agent\":\"agent-contestation\"")
+                .contains("\"decision\":\"REFUSE\"")
+                .contains("\"motif\":\"BUDGET_DEPASSE\"");
     }
 
     @Test
@@ -194,7 +194,7 @@ class PasserelleControllerBudgetTest {
         budget.arretUrgence();
         envoyer("agent-contestation");
         assertThat(budget.consomme("agent-contestation")).isEqualByComparingTo("0");
-        assertThat(derniereEntree()).contains("motif=ARRET_URGENCE");
+        assertThat(derniereEntree()).contains("\"motif\":\"ARRET_URGENCE\"");
     }
 
     @Test

@@ -1,5 +1,6 @@
 package fr.passerelle.api;
 
+import fr.passerelle.audit.FormatAudit;
 import fr.passerelle.audit.JournalAudit;
 import fr.passerelle.cout.BudgetAgents;
 import fr.passerelle.cout.DecisionBudget;
@@ -19,7 +20,9 @@ import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.math.BigDecimal;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 @RestController
 public class PasserelleController {
@@ -51,8 +54,20 @@ public class PasserelleController {
         return  decider(statut,decision,motif,motif==null?List.of():List.of(motif),d,cle,idValidation);
     }
     private ResponseEntity<Reponse> decider(int statut,String decision,String motif,List<String> motifs,Demande d,String cle,String idValidation){
-        String cAudit="agent="+d.agent()+"|dossier="+d.dossierDemande()+"|montant="+d.montant()+"|commentaire="+cMasqueur.masquer(d.commentaire())+"|modele="+d.versionModele()+"|cle="+cle+"|decision="+decision+"|motif="+motif+"|motifs="+String.join(",",motifs)+"|plafond="+cPlafonds.getPlafond()+"|validation="+idValidation;
-        cJournal.ajouter(cAudit);
+        Map<String, Object> champsAudit = new LinkedHashMap<String, Object>();
+        champsAudit.put("agent",d.agent());
+        champsAudit.put("dossier",d.dossierDemande());
+        champsAudit.put("montant",d.montant());
+        champsAudit.put("commentaire",cMasqueur.masquer(d.commentaire()));
+        champsAudit.put("modele",d.versionModele());
+        champsAudit.put("cle",cle);
+        champsAudit.put("decision",decision);
+        champsAudit.put("motif",motif);
+        champsAudit.put("motifs",motifs);
+        champsAudit.put("plafond",cPlafonds.getPlafond());
+        champsAudit.put("validation",idValidation);
+
+        cJournal.ajouter(FormatAudit.enJson(champsAudit));
         return ResponseEntity.status(statut).body(new Reponse(decision,motif,motifs,idValidation));
     }
     @PostMapping("/outils/rembourser")
