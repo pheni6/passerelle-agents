@@ -40,7 +40,7 @@ Ensuite : E10 (analyse de risques EBIOS RM, voir la note de cadrage).
 
 ## Stack
 
-Java 21, Spring Boot 4, Maven. 151 tests, écrits en TDD, dont les dossiers de référence
+Java 21, Spring Boot 4, Maven. 147 tests, écrits en TDD, dont les dossiers de référence
 (`src/test/resources/regression/dossiers.csv`).
 
 ## Lancer
