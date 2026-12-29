@@ -20,7 +20,9 @@ public class RemboursementSimulation extends Simulation {
                     percent(5.0).then(demande("refus droits", "50.00", 403, "REFUSE","D2"))));
     {
         setUp(postRbt.injectOpen(rampUsersPerSec(1).to(100).during(10),
-                constantUsersPerSec(100).during(30))).protocols(protocol);
+                constantUsersPerSec(100).during(30))).protocols(protocol).assertions(
+                global().failedRequests().count().is(0L),
+                global().responseTime().percentile(95.0).lt(50));
 
     }
     private static ChainBuilder demande(String nom, String montant, int statut, String decision,String dossierDemande) {
