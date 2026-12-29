@@ -6,8 +6,10 @@ import fr.passerelle.donnees.Masqueur;
 import fr.passerelle.droits.ControleDroits;
 import fr.passerelle.idempotence.RegistreIdempotence;
 import fr.passerelle.limites.ControlePlafond;
+import fr.passerelle.observabilite.CompteurDecisions;
 import fr.passerelle.validation.FileValidation;
 import fr.passerelle.validation.RegleValidation;
+import io.micrometer.core.instrument.MeterRegistry;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -55,6 +57,10 @@ public class ConfigurationPasserelle {
     @Bean
     public Masqueur getMasqueur() {
         return new Masqueur();
+    }
+    @Bean
+    public CompteurDecisions getCompteur(MeterRegistry registry) {
+        return new CompteurDecisions(registry);
     }
     @Bean
     public BudgetAgents getBudget(@Value("${passerelle.budget-agent}") BigDecimal budget) {

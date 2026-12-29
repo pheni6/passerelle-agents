@@ -6,6 +6,7 @@ import fr.passerelle.cout.BudgetAgents;
 import fr.passerelle.cout.DecisionBudget;
 import fr.passerelle.donnees.Masqueur;
 import fr.passerelle.idempotence.RegistreIdempotence;
+import fr.passerelle.observabilite.CompteurDecisions;
 import fr.passerelle.validation.FileValidation;
 import fr.passerelle.validation.MotifValidation;
 import fr.passerelle.validation.RegleValidation;
@@ -35,7 +36,8 @@ public class PasserelleController {
     private final Masqueur cMasqueur;
     private final BudgetAgents cBudget;
     private final BigDecimal cCout;
-    public PasserelleController(ControleDroits cDroits, ControlePlafond cPlafonds, RegistreIdempotence cRegistre, JournalAudit cJournal, FileValidation file, RegleValidation regle, Masqueur masqueur, BudgetAgents budget, @Value("${passerelle.cout-appel}") BigDecimal cout) {
+    private final CompteurDecisions cCompteur;
+    public PasserelleController(ControleDroits cDroits, ControlePlafond cPlafonds, RegistreIdempotence cRegistre, JournalAudit cJournal, FileValidation file, RegleValidation regle, Masqueur masqueur, BudgetAgents budget, @Value("${passerelle.cout-appel}") BigDecimal cout, CompteurDecisions compteur) {
         this.cDroits = cDroits;
         this.cPlafonds = cPlafonds;
         this.cRegistre = cRegistre;
@@ -45,6 +47,7 @@ public class PasserelleController {
         this.cMasqueur = masqueur;
         this.cBudget = budget;
         this.cCout = cout;
+        this.cCompteur = compteur;
     }
 
 
@@ -68,6 +71,7 @@ public class PasserelleController {
         champsAudit.put("validation",idValidation);
 
         cJournal.ajouter(FormatAudit.enJson(champsAudit));
+        cCompteur.compter(decision,motif);
         return ResponseEntity.status(statut).body(new Reponse(decision,motif,motifs,idValidation));
     }
     @PostMapping("/outils/rembourser")

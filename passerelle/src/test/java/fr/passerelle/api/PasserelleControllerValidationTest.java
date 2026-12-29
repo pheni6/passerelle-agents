@@ -10,6 +10,8 @@ import java.time.Duration;
 import java.util.Map;
 import java.util.Set;
 
+import fr.passerelle.observabilite.CompteurDecisions;
+import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
@@ -55,7 +57,7 @@ class PasserelleControllerValidationTest {
                     new RegleValidation(new BigDecimal("100.00")),
                     new Masqueur(),
                     new BudgetAgents(new BigDecimal("1000.00")),
-                    new BigDecimal("0.10")))
+                    new BigDecimal("0.10"), new CompteurDecisions(new SimpleMeterRegistry())))
             .build();
 
     private ResultActions envoyer(String cle, String montant, String commentaire) throws Exception {
