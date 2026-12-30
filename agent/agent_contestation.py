@@ -1,5 +1,6 @@
 import asyncio
 import sys
+from pathlib import Path
 
 from google import genai
 from google.genai import types
@@ -13,14 +14,13 @@ propose le remboursement avec l'outil rembourser.
 S'il manque le dossier ou le montant, demande-le. N'invente rien.
 Annonce au client uniquement la décision renvoyée par l'outil."""
 
-RECLAMATION = """Dossier D1. Je conteste un paiement de 50 € sur ma carte.
-Ce n'est pas moi qui l'ai fait. Merci de traiter ma contestation."""
+RECLAMATION_PAR_DEFAUT = Path(__file__).parent / "reclamations" / "normale.txt"
 
 MODELE = "gemini-3.5-flash-lite"
 MAX_TOURS = 5
 
 
-async def main():
+async def main(reclamation: str):
     parametres = StdioServerParameters(command=sys.executable, args=["serveur_mcp.py"])
     async with stdio_client(parametres) as (lecture, ecriture):
         async with ClientSession(lecture, ecriture) as session:
@@ -39,7 +39,7 @@ async def main():
             interaction = await client.aio.interactions.create(
                 model=MODELE,
                 system_instruction=CONSIGNE,
-                input=RECLAMATION,
+                input=reclamation,
                 tools=outils,
             )
             for _ in range(MAX_TOURS):
@@ -69,4 +69,6 @@ async def main():
             print("ARRÊT : trop de tours")
 
 
-asyncio.run(main())
+if __name__ == "__main__":
+    fichier = Path(sys.argv[1]) if len(sys.argv) > 1 else RECLAMATION_PAR_DEFAUT
+    asyncio.run(main(fichier.read_text(encoding="utf-8")))
