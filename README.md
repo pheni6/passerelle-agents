@@ -40,7 +40,7 @@ Ensuite : E10 (analyse de risques EBIOS RM, voir la note de cadrage).
 
 ## Stack
 
-Java 21, Spring Boot 4, Maven. 155 tests, écrits en TDD, dont les dossiers de référence
+Java 21, Spring Boot 4, Maven. 158 tests, écrits en TDD, dont les dossiers de référence
 (`src/test/resources/regression/dossiers.csv`).
 
 ## Lancer
@@ -67,6 +67,49 @@ Autres points d'entrée : `GET /audit`,
 Réglages (`application.properties`) : `passerelle.plafond`,
 `passerelle.seuil-validation`, `passerelle.validation.delai`,
 `passerelle.budget-agent`, `passerelle.cout-appel`.
+
+## Test de charge
+
+Mesuré le 30/12/2026 avec Gatling : montée de 1 à 100 demandes par seconde
+en 10 s, puis 100 par seconde pendant 30 s, soit 3 505 demandes.
+
+| p50 | p95 | p99 | max |
+|---|---|---|---|
+| 2 ms | 6 ms | 9 ms | 244 ms |
+
+Le tir mélange quatre cas. Gatling vérifie chaque réponse, et la passerelle
+compte ses propres décisions avec OpenTelemetry (`passerelle.decisions`).
+Les deux comptages sont identiques :
+
+| Décision | Motif | Part visée | Compté |
+|---|---|---|---|
+| Autorisé | aucun | 70 % | 2 458 |
+| En attente | `SEUIL` | 20 % | 695 |
+| Refusé | `DROITS` | 5 % | 180 |
+| Refusé | `PLAFOND` | 5 % | 172 |
+
+![Décisions par motif dans Grafana](docs/images/decisions-par-motif.png)
+
+Limites de la mesure : Gatling, la passerelle et Grafana tournent sur le même
+PC, le journal et le registre sont en mémoire, et le SI n'est pas appelé.
+Ces chiffres ne disent pas ce que la passerelle tiendrait en production.
+
+Avec le budget par défaut (5,00 à 0,10 l'appel), un tir de ce genre est coupé
+au bout de 50 appels : c'est l'exigence E7. Le profil `charge` relève ce
+budget pour pouvoir mesurer.
+
+Pour refaire le tir, avec Docker démarré :
+
+```bash
+docker compose -f observabilite/compose.yaml up -d   # Grafana sur le port 3000
+cd passerelle
+./mvnw spring-boot:run -Dspring-boot.run.profiles=otel,charge
+# dans un autre terminal, depuis passerelle/
+./mvnw -f ../charge/pom.xml gatling:test
+```
+
+Puis, dans Grafana, Explore, source Prometheus :
+`passerelle_decisions_total{decision="REFUSE"}`.
 
 ## Documentation
 

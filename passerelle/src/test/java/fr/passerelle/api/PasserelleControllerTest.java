@@ -8,6 +8,8 @@ import java.math.BigDecimal;
 import java.util.Map;
 import java.util.Set;
 
+import fr.passerelle.observabilite.CompteurDecisions;
+import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
@@ -51,7 +53,7 @@ class PasserelleControllerTest {
                     new RegleValidation(new BigDecimal("100.00")),
                     new Masqueur(),
                     new BudgetAgents(new BigDecimal("1000.00")),
-                    new BigDecimal("0.10")))
+                    new BigDecimal("0.10"), new CompteurDecisions(new SimpleMeterRegistry())))
             .build();
 
     private static String demande(String agent, String dossierDemande,
